@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>RP Chat AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h1>RP Chat AI</h1>
+      <button id="btn-settings" class="icon-btn" title="Einstellungen">&#9881;&#65038;</button>
+    </div>
+    <div class="sidebar-actions">
+      <button id="btn-new-character" class="btn btn-primary">+ Neuer Charakter</button>
+      <button id="btn-import" class="btn">Karte importieren</button>
+      <input type="file" id="file-import" accept=".json,.png" hidden />
+    </div>
+    <div id="character-list" class="character-list"></div>
+    <div id="chat-list-wrap" class="chat-list-wrap hidden">
+      <div class="chat-list-header">
+        <span>Chats</span>
+        <button id="btn-new-chat" class="btn btn-small">+ Neuer Chat</button>
+      </div>
+      <div id="chat-list"></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="welcome" class="welcome">
+      <h2>Willkommen bei RP Chat AI</h2>
+      <p>Wähle links einen Charakter oder erstelle einen neuen – dann kann das Rollenspiel beginnen.</p>
+      <p class="hint">Vergiss nicht, unten rechts in den Einstellungen deinen lokalen Modell-Server (z.&nbsp;B. Unsloth, Ollama oder llama.cpp) zu prüfen.</p>
+    </div>
+    <div id="chat-view" class="chat-view hidden">
+      <header id="chat-header">
+        <div class="chat-title-wrap">
+          <h2 id="chat-character-name"></h2>
+          <span id="chat-title" class="chat-subtitle"></span>
+        </div>
+        <button id="btn-delete-chat" class="btn btn-small btn-danger hidden">Chat löschen</button>
+      </header>
+      <div id="messages"></div>
+      <form id="composer">
+        <textarea id="input" rows="2" placeholder="Nachricht schreiben… (Enter senden, Shift+Enter neue Zeile)"></textarea>
+        <div class="composer-actions">
+          <button type="button" id="btn-stop" class="btn hidden">Stopp</button>
+          <button type="submit" id="btn-send" class="btn btn-primary">Senden</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="modal-character" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="character-modal-title">Neuer Charakter</h3>
+      <form id="character-form">
+        <label>Name<input type="text" id="f-name" required maxlength="80" /></label>
+        <label>Beschreibung<textarea id="f-description" rows="3"></textarea></label>
+        <label>Persönlichkeit<textarea id="f-personality" rows="3"></textarea></label>
+        <label>Szenario<textarea id="f-scenario" rows="3"></textarea></label>
+        <label>Erste Nachricht (Begrüßung)<textarea id="f-greeting" rows="3"></textarea></label>
+        <label>Beispieldialog (optional, Zeilen mit "User:" und "Char:")<textarea id="f-example" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" id="btn-delete-character" class="btn btn-danger hidden">Löschen</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn" data-close>Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-box">
+      <h3>Einstellungen</h3>
+      <form id="settings-form">
+        <label>Server-URL (OpenAI-kompatibel)<input type="text" id="s-baseurl" placeholder="http://localhost:8080/v1" /></label>
+        <label>API-Key (falls erforderlich)<input type="password" id="s-apikey" placeholder="leer lassen, wenn keiner nötig" /></label>
+        <div class="field-row">
+          <label>Modell<input type="text" id="s-model" /></label>
+          <label>Benutzername<input type="text" id="s-username" /></label>
+        </div>
+        <div class="field-row">
+          <label>Temperatur<input type="number" id="s-temperature" min="0" max="2" step="0.1" /></label>
+          <label>Max. Token<input type="number" id="s-maxtokens" min="16" max="8192" step="16" /></label>
+        </div>
+        <div class="test-row">
+          <button type="button" id="btn-test" class="btn">Verbindung testen</button>
+          <span id="test-result" class="test-result"></span>
+        </div>
+        <div class="modal-actions">
+          <span class="spacer"></span>
+          <button type="button" class="btn" data-close>Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
