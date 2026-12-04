@@ -1,0 +1,15 @@
+{
+  "name": "rp-chat-ai",
+  "productName": "RP Chat AI",
+  "version": "0.1.0",
+  "description": "Lokal betriebener KI-Charakter-Chat für Roleplay",
+  "main": "main/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
